@@ -1,5 +1,5 @@
 ; ===========================================================================
-; SHC Splash Screen v1.0.0 by Naoto_NTP
+; SHC Splash Screen v2.0.1 by Naoto_NTP
 ; ===========================================================================
 ; This is a re-implementation of the 'lite' SHC splash screen created
 ; by MarkeyJester for use in SHC entries from 2021-2023. 
