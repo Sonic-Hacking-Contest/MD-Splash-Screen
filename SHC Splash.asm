@@ -5,14 +5,15 @@
 ; by MarkeyJester for use in SHC entries from 2021-2023. 
 ;
 ; This new version is open-source and strives to minimize any disruptions that
-; may arise from modifying the main program's state; it does not require any
-; additional RAM beyond the stack and restores CPU registers to what they 
-; are prior to running the splash screen. 
+; may arise from modifying the main program's state. Unlike version v1.0.0, this
+; version uses 32kb of RAM from $FF0000 to $FF7FFF. If the game you plan to add
+; this to loads critical data in this place prior to running the screen, please
+; ensure it is relaoded upon returning from the splash screen.
 ; 
 ; It also attempts to restore any VDP registers used by the splash screen to 
 ; their default value in the base mainline sonic games (S1-S3K). If you have 
 ; modified the VDP configuration in any way, you may need to modify this code
-; to reflect those changes. See you next contest!
+; to reflect those changes. Ready! Set! PROCRASTINATE!
 ; ---------------------------------------------------------------------------
 
 	opt	l+,ws+
