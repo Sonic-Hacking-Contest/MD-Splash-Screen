@@ -33,10 +33,10 @@ FB810	EQU		0				; FM 0ch
 FB811	EQU		-12				; FM 1ch
 FB812	EQU		-12				; FM 2ch
 FB814	EQU		0				; FM 4ch
-FB815	EQU		0				; FM 5ch
+FB815	EQU		-7				; FM 5ch
 FB816	EQU		0				; FM 6ch (if don't use PCM drum)
 PB818	EQU		-24				; PSG 80ch
-PB81A	EQU		-24				; PSG A0ch
+PB81A	EQU		-15				; PSG A0ch
 PB81C	EQU		0				; PSG C0ch
 ;==========< S81 VOLM >=========;
 FA810	EQU		8				; FM 0ch
@@ -45,12 +45,12 @@ FA812	EQU		10				; FM 2ch
 FA814	EQU		14				; FM 4ch
 FA815	EQU		14				; FM 5ch
 FA816	EQU		0				; FM 6ch (if don't use PCM drum)
-PA818	EQU		0				; PSG 80ch
-PA81A	EQU		0				; PSG A0ch
+PA818	EQU		3				; PSG 80ch
+PA81A	EQU		3				; PSG A0ch
 PA81C	EQU		1				; PSG C0ch
 ;==========< S81 ENVE >=========;
-PE818	EQU		3				; PSG 80ch
-PE81A	EQU		3				; PSG A0ch
+PE818	EQU		4				; PSG 80ch
+PE81A	EQU		4				; PSG A0ch
 PE81C	EQU		1				; PSG C0ch
 
 ;===============================================;
@@ -102,93 +102,77 @@ S81:
 ;===============================================;
 TAB810	EQU		*
 		DC.B	FEV,0,CMCALL
-		JDW		T8101
-		DC.B	EN2,6,NL,EN2,NL,CMCALL
-		JDW		T8101
-		DC.B	EN2,6,EN3,4,NL,2,EN2,6,NL,CMCALL
-		JDW		T8101
-		DC.B	EN2,6,NL,BN2,12,NL,AN2,078H,EN2
-		DC.B	6,AN2,BN2,DN3,CMCALL
-		JDW		T8102
-		DC.B	CMVADD,9,CMCALL
-		JDW		T8102
-		DC.B	CMVADD,9,CMCALL
-		JDW		T8102
-		DC.B	CMVADD,9,CMCALL
-		JDW		T8102
-		DC.B	CMEND
-T8101	EQU		*
-		DC.B	DN3,6,EN3,4,NL,2,CMRET
+		JDW	T8101
+		DC.B	NL,EN2,NL,CMCALL
+		JDW	T8101
+		DC.B	EN3,4,NL,2,EN2,6,NL,CMCALL
+		JDW	T8101
+		DC.B	NL,BN2,12,NL,AN2,078H
+		DC.B	EN2,6,AN2,BN2,DN3
+
 T8102	EQU		*
-		DC.B	EN3,8,NL,4,CMRET
-;===============================================;
-;					 FM 1ch						;
-;===============================================;
-TAB811	EQU		*
-		DC.B	FEV,1,CMCALL
-		JDW		T8111
-		DC.B	CMCALL
-		JDW		T8112
-		DC.B	FVR,3,1,5,5,CMCALL
-		JDW		T8113
+		DC.B	EN3,8,NL,4,CMVADD,8
+		DC.B	CMREPT,0,4
+		JDW	T8102
 		DC.B	CMEND
-T8111	EQU		*
-		DC.B	NL,048H,NL,12,CMRET
-T8112	EQU		*
-		DC.B	FS4,3,AN4,BN4,DN5,EN5,12,EN4,3
-		DC.B	AN4,BN4,EN5,CMRET
-T8113	EQU		*
-		DC.B	GS5,078H,CMRET
+
+T8101	EQU		*
+		DC.B	DN3,6,EN3,4,NL,2,EN2,6,CMRET
+
 ;===============================================;
 ;					 FM 2ch						;
 ;===============================================;
 TAB812	EQU		*
-		DC.B	LRPAN,RSET,FVR,3,1,9,5,FEV,1
+		DC.B	LRPAN,RSET,FVR,3,1,9,5
+		DC.B	NL,6
 		DC.B	CMCALL
-		JDW		T8111
-		DC.B	NL,6,CMCALL
-		JDW		T8112
-		DC.B	CMCALL
-		JDW		T8113
+		JDW	T8111
+		DC.B	GS5,078H
 		DC.B	CMEND
+
 ;===============================================;
-;					 FM 4ch						;
+;					 FM 1ch						;
 ;===============================================;
-TAB814	EQU		*
-		DC.B	FEV,2,LRPAN,LSET,CMCALL
-		JDW		T8141
+TAB811	EQU		*
 		DC.B	CMCALL
-		JDW		T8142
-		DC.B	CMVADD,8,CMCALL
-		JDW		T8142
-		DC.B	CMVADD,-9,FVR,3,1,6,5,BN4,078H
+		JDW	T8111
+		DC.B	FVR,3,1,5,5
+		DC.B	GS5,078H
 		DC.B	CMEND
-T8141	EQU		*
-		DC.B	NL,060H,CMRET
-T8142	EQU		*
-		DC.B	GS4,8,NL,4,CMRET
+
+T8111	EQU		*
+		DC.B	FEV,1,NL,054H
+		DC.B	FS4,3,AN4,BN4,DN5,EN5,12,EN4,3
+		DC.B	AN4,BN4,EN5,CMRET
+
 ;===============================================;
 ;					 FM 5ch						;
 ;===============================================;
 TAB815	EQU		*
-		DC.B	FEV,2,LRPAN,RSET,CMCALL
-		JDW		T8141
-		DC.B	CMCALL
-		JDW		T8151
-		DC.B	CMVADD,8,CMCALL
-		JDW		T8151
-		DC.B	CMVADD,-9,FVR,3,1,6,5,EN4,078H
+		DC.B	LRPAN,RSET,CMJUMP
+		JDW	T8141
+
+;===============================================;
+;					 FM 4ch						;
+;===============================================;
+TAB814	EQU		*
+		DC.B	LRPAN,LSET
+
+T8141	EQU		*
+		DC.B	FEV,2,NL,060H
+		DC.B	GS4,8,NL,4
+		DC.B	CMVADD,8,GS4,8,NL,4
+		DC.B	CMVADD,-9,FVR,3,1,6,5,BN4,078H
 		DC.B	CMEND
-T8151	EQU		*
-		DC.B	CS4,8,NL,4,CMRET
+
 ;===============================================;
 ;		  FM 6ch (if don't use PCM drum)		;
 ;===============================================;
 TAB816	EQU		*
 		DC.B	FEV,4,FS3,12
 		DC.B	FEV,3,DN1,DN1
-		DC.B	FEV,4,FS3
-		DC.B	FEV,3,DN1,DN1
+		DC.B	CMREPT,0,2
+		JDW	TAB816
 		DC.B	FEV,4,FS3,FS3,4,4,4
 		DC.B	FEV,3,DN1,12
 		DC.B	FEV,4,FS3,4,4,4
@@ -196,44 +180,53 @@ TAB816	EQU		*
 		DC.B	FEV,4,FS3,6,6,6,6
 		DC.B	FEV,3,DN1,048H
 		DC.B	CMEND
-;===============================================;
-;					 PSG 80ch					;
-;===============================================;
-TAB818	EQU		*
-		DC.B	PVADD,3
-		DC.B	NL,12,BN3,3,NL,BN3,NL
-		DC.B	NL,12,BN3,3,NL,BN3,NL
-		DC.B	NL,6,BN3,3,NL,BN3
-		DC.B	NL,9,BN3,3,NL,BN3,NL,15
-		DC.B	BN3,12,NL,FVR,12,1,2,5,PVADD,-3
-		DC.B	AN3,078H,VROFF
-		DC.B	EN4,3,FS4,GS4,AN4,BN4,CN5,CS5,DN5
-		DC.B	EN5,6,NL,PVADD,7,EN5,6,NL,PVADD,3
-		DC.B	EN5,6,NL
-		DC.B	CMEND
+
 ;===============================================;
 ;					 PSG A0ch					;
 ;===============================================;
 TAB81A	EQU		*
-		DC.B	PVADD,3
-		DC.B	NL,12,GS4,3,NL,GS4,NL
-		DC.B	NL,12,GS4,3,NL,GS4,NL
-		DC.B	NL,6,GS4,3,NL,GS4
-		DC.B	NL,9,GS4,3,NL,GS4,NL,15
-		DC.B	GS4,12,NL,FVR,12,1,2,5,PVADD,-3
-		DC.B	BN4,078H,VROFF,PVADD,5,FDT,0
-		DC.B	NL,3,NL,NL,EN4,FS4,GS4,AN4,BN4
-		DC.B	CN5,CS5,DN5,EN5,6,NL,PVADD,5
-		DC.B	EN5,6,NL,PVADD,3,EN5,6,NL
+		DC.B	CMCALL
+		JDW	SUB8181
+		DC.B	CMBIAS,-9
+		DC.B	BN4,078H,NL,9,PVADD,5,CMJUMP
+		JDW	T8181
+
+;===============================================;
+;					 PSG 80ch					;
+;===============================================;
+TAB818	EQU		*
+		DC.B	CMCALL
+		JDW	SUB8181
+		DC.B	AN3,078H
+
+T8181	EQU		*
+		DC.B	VROFF
+		DC.B	EN4,3,FS4,GS4,AN4,BN4,CN5,CS5,DN5
+
+T8182	EQU		*
+		DC.B	EN5,6,NL,PVADD,6,CMREPT,0,3
+		JDW	T8182
 		DC.B	CMEND
+
+SUB8181	EQU		*
+		DC.B	CMGATE,3
+		DC.B	NL,12,BN3,6,6
+		DC.B	NL,12,BN3,6,6
+		DC.B	NL,BN3,BN3
+		DC.B	NL,BN3,BN3,NL,12
+		DC.B	CMGATE,0
+		DC.B	BN3,12,NL
+		DC.B	FVR,12,1,2,5,PVADD,-3
+		DC.B	CMRET
+
 ;===============================================;
 ;					 PSG C0ch					;
 ;===============================================;
 TAB81C	EQU		*
 		DC.B	CMNOIS,NOIS7
-		DC.B	0C6H,24,0C6H,0C6H,12,0C6H,6,0C6H
-		DC.B	0C6H,24,EV,2,0C6H,24,0C6H,078H
-		DC.B	EV,2,0C6H,12,0C6H,0C6H,48
+		DC.B	0C6H,24,24,12,6,6,24
+		DC.B	EV,2,24,078H
+		DC.B	EV,3,12,12,48
 		DC.B	CMEND
 ;===============================================;
 ;					 PCM DRUM					;
@@ -269,3 +262,4 @@ TIMB81	EQU		*
 	dc.b	$00, $0F, $0F, $0D, 	$06, $3C, $F6, $7C, 	$0C, $04, $06, $00
 
 ; vim: set ft=asm68k sw=4 ts=4 noet:
+y
